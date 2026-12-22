@@ -4,7 +4,7 @@ import { LayoutGrid, Rows3, Heart } from 'lucide-react'
 import { CATEGORIES, STYLES } from '../../data/fixtures'
 import { inrAUR, money, pct } from '../../lib/analytics'
 import { useFilters } from '../../lib/filters'
-import { Card, EmptyState, Meter, PageHeader, PillTabs, STATUS_META, Segmented, StatusBadge, cdn, cx } from '../../components/ui'
+import { Card, EmptyState, Meter, PageHeader, PillTabs, STATUS_META, Segmented, StatusBadge, cx, imageSrc } from '../../components/ui'
 import { PALETTE } from '../../components/charts'
 
 export const Route = createFileRoute('/app/assortment')({
@@ -126,7 +126,7 @@ function Assortment() {
               <article key={s.id} className="group flex items-start gap-3 animate-rise" style={{ animationDelay: `${Math.min(i, 12) * 35}ms` }}>
                 <div className="relative w-1/4 shrink-0 overflow-hidden rounded-xl bg-sand">
                   <img
-                    src={cdn(c.image, dense ? 90 : 140, dense ? 112 : 175)}
+                    src={imageSrc(c.image)}
                     alt={`${s.name} in ${s.colorway}, size ${s.size}`}
                     loading="lazy"
                     className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.05]"

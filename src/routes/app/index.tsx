@@ -5,7 +5,7 @@ import { CATEGORIES, INSIGHTS, LAST_ACTUAL, MONTH_ABBR, STYLES, WEEKS, type Inve
 import { PERIODS, breakdown, count, inrAUR, money, monthlySeries, pct, totals, weeklySeries } from '../../lib/analytics'
 import { useFilters } from '../../lib/filters'
 import { Donut, LineChart, Legend, PALETTE, Sparkline } from '../../components/charts'
-import { Card, Delta, KpiCard, Meter, PageHeader, STATUS_META, Segmented, cdn, cx } from '../../components/ui'
+import { Card, Delta, KpiCard, Meter, PageHeader, STATUS_META, Segmented, cx, imageSrc } from '../../components/ui'
 
 export const Route = createFileRoute('/app/')({
   head: () => ({ meta: [{ title: 'Overview · Threadline' }] }),
@@ -226,7 +226,7 @@ function Overview() {
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand">
                   <img
-                    src={cdn(cat.image, 640, 480)}
+                    src={imageSrc(cat.image)}
                     alt={`${cat.name} merchandising still life`}
                     loading="lazy"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"

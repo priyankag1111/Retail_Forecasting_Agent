@@ -3,9 +3,7 @@ import { Check, ChevronDown, X, ArrowUpRight, ArrowDownRight } from 'lucide-reac
 import type { InventoryStatus } from '../data/fixtures'
 import { Sparkline } from './charts'
 
-/** Serve images through Netlify Image CDN, never the full-size originals. */
-export const cdn = (file: string, w: number, h?: number) =>
-  `/.netlify/images?url=/img/${file}&w=${w}${h ? `&h=${h}&fit=cover` : ''}&fm=webp&q=78`
+export const imageSrc = (file: string) => `/img/${file}`
 
 export function cx(...xs: (string | false | null | undefined)[]) {
   return xs.filter(Boolean).join(' ')

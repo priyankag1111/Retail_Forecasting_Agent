@@ -18,14 +18,14 @@ flowchart LR
     Generator --> StoreStock
   end
 
-  subgraph Hosting["Runtime and delivery · Netlify"]
-    Netlify["Netlify hosting + CDN"]
-    SSR["TanStack Start SSR entry<br/>Netlify server function"]
+  subgraph Hosting["Runtime and delivery · Vercel"]
+    Vercel["Vercel hosting + CDN"]
+    SSR["TanStack Start SSR entry<br/>Nitro server function"]
     Assets["Built app + CSV assets"]
     User((Planner))
-    Netlify --> SSR
-    Netlify --> Assets
-    User --> Netlify
+    Vercel --> SSR
+    Vercel --> Assets
+    User --> Vercel
   end
 
   subgraph Client["Presentation layer · browser"]
@@ -105,7 +105,7 @@ flowchart LR
 
 ## Current request and data flow
 
-1. Netlify serves the TanStack Start application and its static CSV assets. The SSR function renders the app shell; it is not currently a retail-data API.
+1. Vercel serves the TanStack Start application and its static CSV assets. Nitro packages the SSR entry as a Vercel server function; it is not currently a retail-data API.
 2. In the browser, `RetailDataProvider` fetches the five runtime CSV assets in parallel. `fixtures.ts` parses and validates rows, derives weekly buckets, and exposes typed in-memory data. Store metadata is bundled from `stores.csv`.
 3. Screens pass global filters into `analytics.ts` for reports, KPI calculations, and charts.
 4. `forecast.ts` runs deterministic statistical models in the browser, including backtests, driver adjustments, and planning intervals. It does not call an ML server.

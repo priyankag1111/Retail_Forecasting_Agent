@@ -5,7 +5,7 @@ import { CATEGORIES, COVERAGE_BY_SIZE, SIZE_OPTIONS, STORES, STYLES, type Invent
 import { count, money, pct } from '../../lib/analytics'
 import { useFilters } from '../../lib/filters'
 import { LineChart, Legend, PALETTE } from '../../components/charts'
-import { Button, Card, EmptyState, KpiCard, PageHeader, PillTabs, STATUS_META, StatusBadge, cdn, cx } from '../../components/ui'
+import { Button, Card, EmptyState, KpiCard, PageHeader, PillTabs, STATUS_META, StatusBadge, cx, imageSrc } from '../../components/ui'
 
 export const Route = createFileRoute('/app/inventory')({
   head: () => ({ meta: [{ title: 'Inventory health · Threadline' }] }),
@@ -123,7 +123,7 @@ function StyleDrawer({ style, onClose }: { style: Style; onClose: () => void }) 
       <button className="absolute inset-0 bg-ink/25 backdrop-blur-[2px] animate-fade" aria-label="Close" onClick={onClose} />
       <div className="relative flex h-full w-full max-w-[560px] flex-col overflow-y-auto bg-white shadow-2xl animate-rise">
         <div className="relative aspect-[16/9] w-full shrink-0 bg-sand">
-          <img src={cdn(cat.image, 1120, 630)} alt={`${cat.name} still life`} className="h-full w-full object-cover" />
+          <img src={imageSrc(cat.image)} alt={`${cat.name} still life`} className="h-full w-full object-cover" />
           <button onClick={onClose} className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow" aria-label="Close panel">
             <X size={16} />
           </button>
@@ -363,7 +363,7 @@ function Inventory() {
                       <tr key={s.id} onClick={() => setPicked(s)} className="cursor-pointer border-b border-line-2 last:border-0 hover:bg-paper">
                         <td className="px-3 py-3">
                           <div className="flex items-center gap-3">
-                            <img src={cdn(cat.image, 88, 88)} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" loading="lazy" />
+                            <img src={imageSrc(cat.image)} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" loading="lazy" />
                             <div className="min-w-0">
                               <p className="truncate font-semibold">{s.name}</p>
                               <p className="truncate text-[11.5px] text-muted">{s.colorway} · {cat.name} · {s.gender}</p>
